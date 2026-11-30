@@ -1,8 +1,44 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { gallery } from "../data/site";
+
+const naplatePhotos = [
+	["tanker-before-after", "Tanker 1341 | Driver side", "Before-and-after photos showing Tanker 1341’s updated unit number, gold lettering and black-and-white striping."],
+	["tahoe-side-before-after", "Tahoe 1351 | Driver side", "Before-and-after photos comparing the Tahoe’s original curved stripes with the new angled striping."],
+	["tahoe-rear-before-after", "Tahoe 1351 | Rear", "Before-and-after photos of the Tahoe’s rear lettering and stripe detail."],
+	["tanker-installed-details", "Tanker 1341 | Detail photos", "Close-ups of the tanker’s gold cab lettering and custom pinstripe with an axe, fire department badge and hose."],
+];
 ---
 <Layout title="Our Work | Just Needs Done" description="A gallery of real print, sign, apparel, promotional, and custom-product work from Just Needs Done.">
-	<section class="page-intro"><p class="eyebrow">MADE HERE. MADE FOR REAL PEOPLE.</p><h1>Our Work</h1><p>Approved individual project photos collected from the JND brochure set. Select any image to open the clearest available full-size version.</p></section>
+	<section class="page-intro"><p class="eyebrow">MADE HERE. MADE FOR REAL PEOPLE.</p><h1>Our Work</h1><p>Real project photos from our print, sign, apparel and custom-product work. Select any image to open the clearest available full-size version.</p></section>
+	<section class="naplate-feature" id="naplate-fleet" aria-labelledby="naplate-heading">
+		<p class="eyebrow">VEHICLE GRAPHICS</p>
+		<h2 id="naplate-heading">Naplate Volunteer Fire Department</h2>
+		<p>We replaced worn and peeling vinyl on Tanker 1341 and Tahoe 1351. We’re working toward a consistent look across the fleet, starting with matching gold lettering and black-and-white striping on these two rigs.</p>
+		<p>The tanker also got a custom pinstripe with an axe at one end, the department badge in the middle, and a hose at the other. Select a photo to see the details at full size.</p>
+		<div class="naplate-photos">
+			{naplatePhotos.map(([file, caption, alt]) => (
+				<figure>
+					<a href={`/assets/gallery/naplate/${file}.webp`} aria-label={`Open full-size photo: ${caption}`}>
+						<img src={`/assets/gallery/naplate/${file}.webp`} width="1080" height="1350" loading="lazy" decoding="async" alt={alt} />
+					</a>
+					<figcaption>{caption}</figcaption>
+				</figure>
+			))}
+		</div>
+	</section>
 	<section class="gallery-section"><div class="gallery-grid">{gallery.map(([file, category, caption]) => <figure class="gallery-card"><a href={`/assets/gallery/${file}`} target="_blank" rel="noreferrer"><img src={`/assets/gallery/${file}`} alt={`${caption}, produced by Just Needs Done`}/><span class="view-label">View full image</span></a><figcaption><span>{category}</span><strong>{caption}</strong></figcaption></figure>)}</div><div class="center-action"><a class="button button-blue" href="https://facebook.com/JustNeedsDone" target="_blank" rel="noreferrer">See more on Facebook</a><a class="button button-red" href="mailto:Just.Needs.Done@gmail.com?subject=Project%20quote%20request">Ask about your project</a></div></section>
 </Layout>
+
+<style>
+	.naplate-feature { margin: 0 0 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: var(--jnd-white); border: 1px solid #dce4f0; border-radius: 9px; scroll-margin-top: 10rem; }
+	.naplate-feature h2 { margin: .5rem 0 .8rem; }
+	.naplate-feature > p:not(.eyebrow) { max-width: 70ch; }
+	.naplate-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); margin-top: 1.25rem; }
+	.naplate-photos figure { margin: 0; }
+	.naplate-photos a { display: block; border-radius: 5px; }
+	.naplate-photos img { display: block; width: 100%; height: auto; border-radius: inherit; }
+	.naplate-photos figcaption { margin-top: .45rem; font-weight: 700; font-size: .9rem; color: var(--jnd-deep-blue); }
+	@media (max-width: 900px) { .naplate-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (max-width: 480px) { .naplate-photos { grid-template-columns: minmax(0, 1fr); } }
+</style>
