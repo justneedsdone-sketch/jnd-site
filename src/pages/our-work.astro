@@ -2,6 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 import { gallery } from "../data/site";
 
+const bbPhotos = [
+	["storefront-day", "Daylight storefront", "B&B Remodeling Co storefront with new dimensional lettering above the entry in daylight."],
+	["lettering-detail", "Lettering close-up", "Close-up of the B&B Remodeling lettering mounted on the light-colored gable."],
+	["storefront-night", "Storefront after dark", "B&B Remodeling Co storefront at night with the lettering illuminated by the light above the entry."],
+	["lettering-lit", "Lettering after dark", "Close-up of the dimensional B&B Remodeling lettering illuminated at night."],
+];
+
 const naplatePhotos = [
 	["tanker-before-after", "Tanker 1341 | Driver side", "Before-and-after photos showing Tanker 1341’s updated unit number, gold lettering and black-and-white striping."],
 	["tahoe-side-before-after", "Tahoe 1351 | Driver side", "Before-and-after photos comparing the Tahoe’s original curved stripes with the new angled striping."],
@@ -11,6 +18,21 @@ const naplatePhotos = [
 ---
 <Layout title="Our Work | Just Needs Done" description="A gallery of real print, sign, apparel, promotional, and custom-product work from Just Needs Done.">
 	<section class="page-intro"><p class="eyebrow">MADE HERE. MADE FOR REAL PEOPLE.</p><h1>Our Work</h1><p>Real project photos from our print, sign, apparel and custom-product work. Select any image to open the clearest available full-size version.</p></section>
+	<section class="naplate-feature" id="bb-remodeling-storefront" aria-labelledby="bb-remodeling-heading">
+		<p class="eyebrow">STOREFRONT SIGNAGE</p>
+		<h2 id="bb-remodeling-heading">B&amp;B Remodeling Co</h2>
+		<p>We installed dimensional lettering above the entry of B&amp;B Remodeling Co in La Salle. The dark letters stand out against the light gable by day, and the light over the door makes the sign easy to spot after dark.</p>
+		<div class="naplate-photos bb-photos">
+			{bbPhotos.map(([file, caption, alt]) => (
+				<figure>
+					<a href={`/assets/gallery/bb-remodeling/${file}.jpg`} aria-label={`Open full-size photo: ${caption}`}>
+						<img src={`/assets/gallery/bb-remodeling/${file}.jpg`} width="2048" height="1152" loading="lazy" decoding="async" alt={alt} />
+					</a>
+					<figcaption>{caption}</figcaption>
+				</figure>
+			))}
+		</div>
+	</section>
 	<section class="naplate-feature" id="naplate-fleet" aria-labelledby="naplate-heading">
 		<p class="eyebrow">VEHICLE GRAPHICS</p>
 		<h2 id="naplate-heading">Naplate Volunteer Fire Department</h2>
@@ -35,6 +57,7 @@ const naplatePhotos = [
 	.naplate-feature h2 { margin: .5rem 0 .8rem; }
 	.naplate-feature > p:not(.eyebrow) { max-width: 70ch; }
 	.naplate-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); margin-top: 1.25rem; }
+	.bb-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.naplate-photos figure { margin: 0; }
 	.naplate-photos a { display: block; border-radius: 5px; }
 	.naplate-photos img { display: block; width: 100%; height: auto; border-radius: inherit; }

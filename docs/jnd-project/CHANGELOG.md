@@ -2,6 +2,11 @@
 
 Meaningful project changes should be recorded here in reverse chronological order. Do not list generated build output or inconsequential formatting-only edits.
 
+## 2026-12-07 — B&B Remodeling storefront on Our Work
+
+- Added a project spotlight with four owner-supplied daylight and evening photographs of the completed dimensional lettering.
+- Added a direct link target at `/our-work#bb-remodeling-storefront`; preserved the Naplate feature, existing gallery and other routes.
+
 ## 2026-11-16 — Randomized website directory
 
 - Randomized the directory display order per browsing session on Home and Websites, preserving all seven entries and links. Removed the obsolete newest-first claim.
