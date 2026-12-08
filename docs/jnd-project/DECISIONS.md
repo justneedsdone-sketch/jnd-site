@@ -2,6 +2,13 @@
 
 Record durable technical, design, content, and process decisions here. Never silently reverse a documented decision. If an owner-approved decision changes, add a new dated entry that names the superseded decision and explains why.
 
+## 2026-12-07 — Restrict the public price sheet to retail rates
+
+- Decision: The pricing page uses an explicit table of approved retail estimates only. Private pricing, margins, and supplier inputs are not part of the site source or build artifacts.
+- Reason: James requested retail-only public prices and a printable version at the bottom of the pricing page.
+- Display whole dollars rounded down. Banners and signs are per piece; stickers are priced by lot so sub-dollar pieces do not become free.
+
+
 ## 2026-11-16 — Randomized website directory
 
 - Owner-requested random directory order supersedes newest-first display. Shuffle all seven cards once per browsing session, retaining that order across Home and Websites navigation. Static/no-script fallback keeps all entries accessible.
