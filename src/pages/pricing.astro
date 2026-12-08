@@ -1,0 +1,140 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const qty = [1, 5, 10, 20, 50, 100];
+const tables = [
+  {
+    title: "Vinyl banners",
+    spec: "13 oz full-color, single-sided vinyl with standard hems and grommets; one design.",
+    label: "Finished size", quantities: qty,
+    rows: [
+      ["2 × 4 ft",34,25,25,25,25,25],
+      ["3 × 5 ft",52,47,46,46,46,40],
+      ["3 × 6 ft",61,56,56,56,56,46],
+      ["3 × 8 ft",80,75,75,75,70,57],
+      ["4 × 4 ft",55,50,50,50,50,42],
+      ["4 × 8 ft",104,100,100,100,85,72],
+      ["4 × 10 ft",129,125,125,125,100,87],
+      ["5 × 10 ft",159,156,156,156,118,106],
+      ["5 × 12 ft",190,187,187,175,137,125],
+    ],
+    note: "One 4 × 8 ft specialty banner: 18 oz single-sided $164; 18 oz double-sided $373; 8 oz mesh $125.",
+  },
+  {
+    title: "Yard signs",
+    spec: "18 × 24 in, 4 mm corrugated plastic.",
+    label: "Sign options", quantities: qty,
+    rows: [
+      ["Single-sided, no stakes",19,14,13,11,10,8],
+      ["Double-sided, no stakes",22,17,16,13,12,10],
+      ["Double-sided, 18-in stakes",37,32,31,28,27,25],
+    ],
+  },
+  {
+    title: "Vinyl stickers",
+    spec: "6 mil, square cut, one design. Minimum order: 25. Prices are for the full sticker quantity.",
+    label: "Order total", quantities: [25, 50, 100],
+    rows: [
+      ["2 × 2 in",34,51,55],
+      ["3 × 3 in",51,56,65],
+      ["4 × 4 in",55,63,80],
+    ],
+  },
+];
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, minimumFractionDigits: 0 });
+const quote = "mailto:Just.Needs.Done@gmail.com?subject=Print%20quote%20request";
+---
+<Layout title="Print Pricing | Just Needs Done" description="See and print retail estimates for vinyl banners, yard signs and vinyl stickers from Just Needs Done in LaSalle, Illinois.">
+  <div class="pricing">
+    <header class="pricing-heading">
+      <p class="eyebrow">JUST NEEDS DONE · LASALLE, ILLINOIS</p>
+      <h1>Retail print pricing</h1>
+      <p>Standard estimates before tax. Banner and sign prices are per piece. Sticker prices are totals for the quantity shown.</p>
+    </header>
+    {tables.map(({ title, spec, label, quantities, rows, note }, i) => (
+      <section class="rate-section" aria-labelledby={`rate-${i}`}>
+        <h2 id={`rate-${i}`}>{title}</h2>
+        <p>{spec}</p>
+        <div class="rate-scroll" tabindex="0" role="region" aria-labelledby={`rate-${i}`}>
+          <table aria-label={`${title}: price by order quantity`}>
+            <thead><tr><th scope="col">{label}</th>{quantities.map(q => <th scope="col">{q}</th>)}</tr></thead>
+            <tbody>{rows.map(([name, ...prices]) => (
+              <tr><th scope="row">{name}</th>{prices.map(price => <td>{money.format(Number(price))}</td>)}</tr>
+            ))}</tbody>
+          </table>
+        </div>
+        {note && <p class="rate-note">{note}</p>}
+      </section>
+    ))}
+    <aside class="pricing-terms" aria-label="Shipping, rush and special orders">
+      <p><strong>$10 shipping per order.</strong> Rush is <strong>+40% of the product subtotal</strong> when available. Same-day needs may require a separate quote.</p>
+      <p>For 101+ pieces, other sizes, laminate, custom shapes, roll labels or specialty finishing, <a href={quote}>ask us for a quote</a>. Design, tax and specialty finishing may be extra.</p>
+    </aside>
+    <div class="pricing-contact">
+      <p><strong>Just Needs Done</strong> · 511 First St., LaSalle, IL · Wed–Sat, 10 a.m.–5 p.m.</p>
+      <p><a href="tel:+18153390044">815-339-0044</a> · <a href="/">justneedsdone.com</a></p>
+      <a class="pricing-qr" href="/" aria-label="Visit Just Needs Done"><img src="/price-sheet-qr.svg" width="52" height="52" alt="QR code for justneedsdone.com" /></a>
+    </div>
+    <div class="pricing-actions">
+      <a class="button button-blue" href={quote}>Request a quote</a>
+      <button class="button button-red" type="button" data-print-prices hidden>Print / Save PDF</button>
+      <noscript>To print or save as PDF, use your browser’s Print command.</noscript>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>("[data-print-prices]");
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener("click", () => window.print());
+  }
+</script>
+<style>
+  .pricing { max-width: 64rem; padding: clamp(1rem, 4vw, 2.5rem); margin: 0 auto; color: #08316f; }
+  .pricing-heading { border-top: 0.35rem solid #de0c10; padding: clamp(1.15rem, 4vw, 2.5rem); background: #e8eef9; border-radius: 0.6rem; }
+  .pricing-heading h1 { margin: .2em 0; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; }
+  .pricing p { margin: .45rem 0; }
+  .rate-section { margin-top: 1.7rem; }
+  .rate-section h2 { margin: 0; font-size: clamp(1.35rem, 4vw, 2rem); }
+  .rate-scroll { max-width: 100%; overflow-x: auto; margin-top: .65rem; border: 1px solid #c9d9f3; border-radius: .4rem; }
+  .rate-scroll:focus-visible, .pricing-actions :focus-visible { outline: .2rem solid #0452ac; outline-offset: .18rem; }
+  table { width: 100%; border-collapse: collapse; background: #fcfcfc; font-variant-numeric: tabular-nums; }
+  th, td { padding: .55rem .65rem; text-align: right; white-space: nowrap; }
+  th:first-child { text-align: left; white-space: normal; min-width: 8rem; }
+  thead { background: #0452ac; color: #fff; }
+  tbody tr:nth-child(odd) { background: #e8eef9; }
+  .rate-note { font-size: .92rem; }
+  .pricing-terms, .pricing-contact { margin-top: 1.2rem; padding: .75rem 1rem; background: #e8eef9; border-radius: .4rem; }
+  .pricing-contact { background: #fcfcfc; border: 1px solid #c9d9f3; text-align: center; }
+  .pricing-qr { display: inline-flex; vertical-align: middle; margin: .25rem 0; }
+  .pricing-qr img { display: block; }
+  .pricing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: 1.1rem 0 .4rem; }
+  .pricing-actions button { font: inherit; cursor: pointer; }
+  .pricing-actions [hidden] { display: none; }
+  @media print {
+    @page { size: letter; margin: .5in; }
+    :global(body:has(.pricing) > .site-header), :global(body:has(.pricing) > footer), :global(body:has(.pricing) > .skip-link), .pricing-actions { display: none !important; }
+    :global(body:has(.pricing) .site-main) { display: block; min-height: 0; margin: 0; padding: 0; }
+    :global(body:has(.pricing)) { background: white; margin: 0; color: #111; }
+    .pricing { width: 100%; max-width: none; margin: 0; padding: 0; font: 9pt/1.25 Arial, sans-serif; color: #111; }
+    .pricing-heading { background: white; padding: .14in 0 .04in; border-top: 2pt solid #08316f; border-radius: 0; }
+    .pricing-heading h1 { font-size: 20pt; margin: .06in 0; }
+    .pricing-heading .eyebrow { font-size: 9pt; color: #08316f; }
+    .rate-section { margin-top: .12in; break-inside: avoid; }
+    .rate-section h2 { font-size: 13pt; color: #08316f; }
+    .rate-scroll { overflow: visible; margin-top: .05in; border-radius: 0; border-color: #bbb; }
+    table { width: 100%; }
+    thead { background: #ededed; color: #111; display: table-header-group; }
+    tbody tr:nth-child(odd) { background: white; }
+    th, td { font-size: 8.5pt; padding: .055in .08in; border-bottom: .5pt solid #bbb; }
+    th:first-child { min-width: 0; }
+    .rate-note { font-size: 8pt; }
+    .pricing-terms, .pricing-contact { break-inside: avoid; margin-top: .1in; padding: .05in 0; border: 0; border-top: .75pt solid #bbb; border-radius: 0; background: white; }
+    .pricing-contact { position: relative; padding: .07in .65in; min-height: .52in; }
+    .pricing-qr { position: absolute; right: .02in; top: 0; margin: 0; }
+    .pricing-qr img { width: .56in; height: .56in; }
+    .pricing p { margin: .025in 0; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
