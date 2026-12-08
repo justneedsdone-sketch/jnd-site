@@ -2,6 +2,13 @@
 
 Meaningful project changes should be recorded here in reverse chronological order. Do not list generated build output or inconsequential formatting-only edits.
 
+## 2026-12-07 — Retail large-format pricing and browser print
+
+- Added a public-facing retail pricing page for standard banners, yard signs, and vinyl stickers, linked from Services.
+- Added a bottom Print / Save PDF button and Letter print styling. The quote workflow remains email-based for special orders.
+- Display whole dollars rounded down. Banners and signs are per piece; stickers are priced by lot so sub-dollar pieces do not become free.
+
+
 ## 2026-12-07 — B&B Remodeling storefront on Our Work
 
 - Added a project spotlight with four owner-supplied daylight and evening photographs of the completed dimensional lettering.
